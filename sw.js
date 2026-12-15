@@ -1,4 +1,4 @@
-const V='ah-v5',OK=/^(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.alquran\.cloud)$/;
+const V='ah-v6',OK=/^(fonts\.googleapis\.com|fonts\.gstatic\.com|api\.alquran\.cloud)$/;
 addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET'||!(u.origin==location.origin||OK.test(u.host)))return;
